@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS ARCADE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+ --bg:#090b14;--surface:#111522;--card:#171c2d;
+ --text:#f4f5ff;--muted:#9299b1;--accent:#8b5cf6;
+ --cyan:#22d3ee;--border:rgba(255,255,255,.09);
+}
+body.light {
+ --bg:#f3f4fb;--surface:#fff;--card:#fff;
+ --text:#17182a;--muted:#656b80;--border:rgba(0,0,0,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;transition:.3s}
+button,input{font:inherit}
+nav{height:72px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{font:800 22px Orbitron;letter-spacing:2px}
+.logo span{color:var(--accent)}
+.navlinks{display:flex;gap:28px}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:13px}
+.navlinks a:hover{color:var(--accent)}
+.theme{padding:10px 13px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer}
+.hero{padding:90px 8%;min-height:390px;background:radial-gradient(ellipse at 80% 50%,#5833a644,transparent 55%),radial-gradient(ellipse at 10% 90%,#0891b233,transparent 50%);display:flex;align-items:center}
+.hero-content{max-width:650px;animation:appear .8s}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:800;margin-bottom:20px}
+h1{font:800 clamp(42px,7vw,76px)/1.15 Orbitron;margin-bottom:20px}
+h1 span{background:linear-gradient(90deg,#a78bfa,#22d3ee);background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.8;font-size:14px;max-width:460px;margin-bottom:25px}
+.primary{background:linear-gradient(100deg,#8b5cf6,#6366f1);color:white;border:0;border-radius:9px;padding:14px 23px;font-weight:700;cursor:pointer;transition:.2s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px #8b5cf655}
+.container{padding:55px 8%}
+.header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:27px}
+h2{font:700 23px Orbitron}
+.header p{color:var(--muted);font-size:12px;margin-top:8px}
+.search{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:9px;outline:none;width:220px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.filter{padding:9px 15px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer;font-size:12px}
+.filter.active,.filter:hover{background:var(--accent);color:white;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.game{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.25s;animation:appear .5s}
+.game:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 12px 30px #8b5cf622}
+.art{height:150px;display:grid;place-items:center;font-size:65px;position:relative;overflow:hidden}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0003)}
+.purple{background:linear-gradient(135deg,#28134e,#7c3aed)}
+.blue{background:linear-gradient(135deg,#082c51,#0891b2)}
+.orange{background:linear-gradient(135deg,#57200b,#ea580c)}
+.green{background:linear-gradient(135deg,#064e3b,#10b981)}
+.info{padding:16px}
+.info h3{font-size:15px;margin-bottom:7px}
+.info p{font-size:11px;color:var(--muted);line-height:1.6;min-height:35px}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+.tag{font-size:10px;color:var(--cyan);background:#22d3ee15;padding:7px;border-radius:5px}
+.play{background:var(--accent);color:white;border:0;padding:9px 13px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700}
+.play:hover{background:#7040dc}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+.feature{margin:0 8% 65px;padding:35px;border-radius:15px;background:linear-gradient(110deg,#28134e,#4338ca,#0e7490);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.feature p{font-size:12px;color:#ddd6fe;margin-top:10px;line-height:1.7}
+footer{padding:30px 8%;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px}
+footer strong{font-family:Orbitron;color:var(--text)}
+/* GAME WINDOW */
+.modal{position:fixed;inset:0;background:#050610ed;z-index:50;display:none;align-items:center;justify-content:center;padding:15px;overflow:auto}
+.modal.show{display:flex;animation:appear .2s}
+.box{background:#111522;color:white;border:1px solid #ffffff20;border-radius:16px;padding:22px;width:100%;max-width:540px;text-align:center;max-height:95vh;overflow:auto}
+.gamehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.gamehead h2{font-size:19px}
+.close{background:#292e42;color:white;border:0;border-radius:7px;padding:9px 13px;cursor:pointer}
+#gameCanvas{background:#080d1b;border:1px solid #333c58;border-radius:8px;width:100%;max-width:440px;display:block;margin:auto}
+#gameStatus{color:#a5aec5;font-size:13px;margin:13px 0}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.controls button{padding:11px 17px;border:0;border-radius:8px;background:#292e42;color:white;cursor:pointer}
+.controls button:hover{background:#5140a0}
+#tttBoard{display:grid;grid-template-columns:repeat(3,85px);gap:8px;justify-content:center;margin:22px auto}
+.cell{width:85px;height:85px;border-radius:10px;border:1px solid #ffffff22;background:#20263a;color:white;font-size:35px;cursor:pointer}
+.cell:hover:not(:disabled){background:#353052}
+.cell:disabled{cursor:default}
+.mobile-controls{display:grid;grid-template-columns:repeat(3,45px);gap:5px;justify-content:center;margin-top:12px}
+.mobile-controls button{height:40px;background:#292e42;color:white;border:0;border-radius:7px}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ nav{padding:0 5%}.navlinks{display:none}
+ .hero{padding:70px 6%}.container{padding:40px 6%}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .art{height:110px;font-size:48px}
+ .info{padding:11px}.info h3{font-size:13px}
+ .feature{margin:0 6% 45px;flex-direction:column;align-items:flex-start;padding:25px}
+ footer{flex-direction:column;text-align:center}
+ .header{align-items:flex-start;flex-direction:column}
+ .search{width:100%}
+ #tttBoard{grid-template-columns:repeat(3,75px)}
+ .cell{width:75px;height:75px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">NEXUS<span>.</span></div>
+ <div class="navlinks">
+  <a href="#home">Home</a><a href="#games">Games</a><a href="#featured">Featured</a>
+ </div>
+ <button class="theme" id="theme">☀️</button>
+</nav>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">WELCOME TO THE NEXT LEVEL</div>
+  <h1>PLAY<br>WITHOUT<br><span>LIMITS.</span></h1>
+  <p>Four games. Endless fun. Challenge your skills, beat your records, and become an arcade legend.</p>
+  <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES →</button>
+ </div>
+</section>
+
+<main class="container" id="games">
+ <div class="header">
+  <div><h2>GAME LIBRARY</h2><p>Choose your next challenge.</p></div>
+  <input class="search" id="search" placeholder="🔍 Search games...">
+ </div>
+ <div class="filters">
+  <button class="filter active" data-filter="All">All Games</button>
+  <button class="filter" data-filter="Action">Action</button>
+  <button class="filter" data-filter="Racing">Racing</button>
+  <button class="filter" data-filter="Puzzle">Puzzle</button>
+ </div>
+ <div class="grid" id="grid">
+  <article class="game" data-category="Action" data-name="Snake">
+   <div class="art purple">🐍</div><div class="info"><h3>Snake</h3><p>Eat food, grow longer, and avoid yourself.</p><div class="bottom"><span class="tag">ARCADE</span><button class="play" onclick="startGame('snake')">PLAY →</button></div></div>
+  </article>
+  <article class="game" data-category="Action" data-name="Space Shooter">
+   <div class="art blue">🚀</div><div class="info"><h3>Space Shooter</h3><p>Blast incoming enemies and survive.</p><div class="bottom"><span class="tag">ACTION</span><button class="play" onclick="startGame('shooter')">PLAY →</button></div></div>
+  </article>
+  <article class="game" data-category="Racing" data-name="Turbo Racing">
+   <div class="art orange">🏎️</div><div class="info"><h3>Turbo Racing</h3><p>Dodge traffic and drive as far as possible.</p><div class="bottom"><span class="tag">RACING</span><button class="play" onclick="startGame('racing')">PLAY →</button></div></div>
+  </article>
+  <article class="game" data-category="Puzzle" data-name="Tic Tac Toe">
+   <div class="art green">❎</div><div class="info"><h3>Tic-Tac-Toe</h3><p>Can you beat the computer?</p><div class="bottom"><span class="tag">PUZZLE</span><button class="play" onclick="startGame('ttt')">PLAY →</button></div></div>
+  </article>
+ </div>
+</main>
+
+<section class="feature" id="featured">
+ <div><h2>READY TO LEVEL UP?</h2><p>Your next adventure is one click away.<br>Play, improve, and beat your high scores.</p></div>
+ <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">PLAY NOW →</button>
+</section>
+
+<footer><strong>NEXUS ARCADE.</strong><span>Made for gamers. Built for fun.</span><span>© 2026 NEXUS ARCADE</span></footer>
+
+<div class="modal" id="modal">
+ <div class="box">
+  <div class="gamehead"><h2 id="gameTitle">GAME</h2><button class="close" onclick="closeGame()">✕ CLOSE</button></div>
+  <div id="gameArea"></div>
+  <div id="gameStatus">Good luck!</div>
+  <div class="controls" id="gameControls"></div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+// Theme
+if(localStorage.getItem('nexus-theme')==='light')document.body.classList.add('light');
+function updateTheme(){$('theme').textContent=document.body.classList.contains('light')?'🌙':'☀️'}
+updateTheme();
+$('theme').onclick=()=>{
+ document.body.classList.toggle('light');
+ localStorage.setItem('nexus-theme',document.body.classList.contains('light')?'light':'dark');
+ updateTheme();
+};
+
+// Search and filters
+let category='All';
+function filterGames(){
+ let count=0;
+ document.querySelectorAll('.game').forEach(card=>{
+  let show=(category==='All'||card.dataset.category===category)&&card.dataset.name.toLowerCase().includes($('search').value.toLowerCase());
+  card.style.display=show?'':'none';if(show)count++;
+ });
+ let old=$('noResults');if(old)old.remove();
+ if(!count){let p=document.createElement('p');p.id='noResults';p.className='empty';p.textContent='No games found!';$('grid').appendChild(p)}
+}
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');category=b.dataset.filter;filterGames();
+});
+$('search').oninput=filterGames;
+
+// Game management
+let timer=null, keyHandler=null, cleanup=null;
+function stopGame(){
+ if(timer){clearInterval(timer);timer=null}
+ if(keyHandler){document.removeEventListener('keydown',keyHandler);keyHandler=null}
+ if(cleanup){cleanup();cleanup=null}
+}
+function closeGame(){stopGame();$('modal').classList.remove('show')}
+function startGame(name){
+ stopGame();
+ $('modal').classList.add('show');
+ $('gameArea').innerHTML='';
+ $('gameControls').innerHTML='';
+ if(name==='snake')snake();
+ if(name==='shooter')shooter();
+ if(name==='racing')racing();
+ if(name==='ttt')ticTacToe();
+}
+
+// Shared canvas
+function makeCanvas(w,h){
+ let c=document.createElement('canvas');c.width=w;c.height=h;
+ c.id='gameCanvas';$('gameArea').appendChild(c);
+ return [c,c.getContext('2d')];
+}
+function button(label,fn){
+ let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('gameControls').appendChild(b);return b;
+}
+
+// SNAKE
+function snake(){
+ $('gameTitle').textContent='🐍 SNAKE';
+ let [c,x]=makeCanvas(400,400);
+ let size=20, snakeBody=[{x:200,y:200},{x:180,y:200},{x:160,y:200}];
+ let dir={x:1,y:0},food=randomFood(),score=0,dead=false;
+ function randomFood(){return {x:Math.floor(Math.random()*20)*20,y:Math.floor(Math.random()*20)*20}}
+ function draw(){
+  x.fillStyle='#080d1b';x.fillRect(0,0,400,400);
+  x.fillStyle='#22d3ee';x.fillRect(food.x+3,food.y+3,14,14);
+  snakeBody.forEach((p,i)=>{x.fillStyle=i===0?'#a78bfa':'#6544bb';x.fillRect(p.x+1,p.y+1,18,18)});
+ }
+ function move(){
+  if(dead)return;
+  let head={x:snakeBody[0].x+dir.x*size,y:snakeBody[0].y+dir.y*size};
+  if(head.x<0||head.x>=400||head.y<0||head.y>=400||snakeBody.some(p=>p.x===head.x&&p.y===head.y)){dead=true;$('gameStatus').textContent='Game over! Score: '+score;clearInterval(timer);timer=null;return}
+  snakeBody.unshift(head);
+  if(head.x===food.x&&head.y===food.y){score++;food=randomFood();$('gameStatus').textContent='Score: '+score}
+  else snakeBody.pop();
+  draw();
+ }
+ function turn(d){if(d.x!==-dir.x||d.y!==-dir.y)dir=d}
+ keyHandler=e=>{
+  let d={ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}}[e.key];
+  if(d){e.preventDefault();turn(d)}
+ };
+ document.addEventListener('keydown',keyHandler);
+ button('↑',()=>turn({x:0,y:-1}));
+ button('←',()=>turn({x:-1,y:0}));
+ button('↓',()=>turn({x:0,y:1}));
+ button('→',()=>turn({x:1,y:0}));
+ button('RESTART',()=>startGame('snake'));
+ $('gameStatus').textContent='Score: 0 | Use arrow keys or WASD';
+ draw();timer=setInterval(move,125);
+}
+
+// SPACE SHOOTER
+function shooter(){
+ $('gameTitle').textContent='🚀 SPACE SHOOTER';
+ let [c,x]=makeCanvas(400,400);
+ let player=200,bullets=[],enemies=[],score=0,lost=false,frame=0,held={};
+ function spawn(){enemies.push({x:20+Math.random()*350,y:-20})}
+ function draw(){
+  x.fillStyle='#080d1b';x.fillRect(0,0,400,400);
+  x.fillStyle='#ffffff';for(let i=0;i<35;i++){let sx=(i*79)%400,sy=(i*47+frame*1.5)%400;x.fillRect(sx,sy,2,2)}
+  x.fillStyle='#22d3ee';x.beginPath();x.moveTo(player,350);x.lineTo(player-14,380);x.lineTo(player+14,380);x.fill();
+  x.fillStyle='#a78bfa';bullets.forEach(b=>x.fillRect(b.x-2,b.y,4,10));
+  x.fillStyle='#fb7185';enemies.forEach(e=>{x.beginPath();x.arc(e.x,e.y,11,0,Math.PI*2);x.fill()});
+ }
+ function update(){
+  if(lost)return;frame++;
+  if(held.left)player=Math.max(15,player-5);
+  if(held.right)player=Math.min(385,player+5);
+  if(held.fire&&frame%9===0)bullets.push({x:player,y:345});
+  if(frame%48===0)spawn();
+  bullets.forEach(b=>b.y-=8);enemies.forEach(e=>e.y+=2);
+  bullets=bullets.filter(b=>b.y>0);
+  for(let i=enemies.length-1;i>=0;i--){
+   let e=enemies[i];
+   if(e.y>390){lost=true;break}
+   let hit=bullets.findIndex(b=>Math.hypot(b.x-e.x,b.y-e.y)<17);
+   if(hit>=0){bullets.splice(hit,1);enemies.splice(i,1);score++}
+  }
+  if(enemies.some(e=>e.y>335&&Math.abs(e.x-player)<23))lost=true;
+  $('gameStatus').textContent=lost?'GAME OVER! Score: '+score:'Score: '+score+' | Move: ← → | Shoot: SPACE';
+  draw();
+  if(lost){clearInterval(timer);timer=null}
+ }
+ keyHandler=e=>{
+  if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
+  if(e.key==='ArrowLeft'||e.key==='a')held.left=true;
+  if(e.key==='ArrowRight'||e.key==='d')held.right=true;
+  if(e.key===' ')held.fire=true;
+ };
+ const up=e=>{if(e.key==='ArrowLeft'||e.key==='a')held.left=false;if(e.key==='ArrowRight'||e.key==='d')held.right=false;if(e.key===' ')held.fire=false};
+ document.addEventListener('keydown',keyHandler);document.addEventListener('keyup',up);
+ cleanup=()=>document.removeEventListener('keyup',up);
+ button('◀',()=>player=Math.max(15,player-25));
+ button('SHOOT',()=>{bullets.push({x:player,y:345})});
+ button('▶',()=>player=Math.min(385,player+25));
+ button('RESTART',()=>startGame('shooter'));
+ $('gameStatus').textContent='Score: 0 | Arrow keys to move, SPACE to shoot';
+ draw();timer=setInterval(update,30);
+}
+
+// RACING
+function racing(){
+ $('gameTitle').textContent='🏎️ TURBO RACING';
+ let [c,x]=makeCanvas(400,400);
+ let lane=1,obstacles=[],score=0,frame=0,lost=false;
+ function spawn(){obstacles.push({lane:Math.floor(Math.random()*3),y:-50})}
+ function draw(){
+  x.fillStyle='#183c2c';x.fillRect(0,0,400,400);
+  x.fillStyle='#33394b';x.fillRect(45,0,310,400);
+  x.strokeStyle='#ffffff88';x.lineWidth=3;x.setLineDash([25,20]);
+  x.beginPath();x.moveTo(148,0);x.lineTo(148,400);x.moveTo(251,0);x.lineTo(251,400);x.stroke();x.setLineDash([]);
+  obstacles.forEach(o=>{x.fillStyle='#fb7185';x.fillRect(65+o.lane*103,o.y,40,48);x.fillStyle='#fff';x.fillRect(72+o.lane*103,o.y+8,26,10)});
+  x.fillStyle='#22d3ee';x.fillRect(65+lane*103,325,40,55);
+  x.fillStyle='#fff';x.fillRect(72+lane*103,333,26,12);
+ }
+ function update(){
+  if(lost)return;frame++;
+  if(frame%55===0)spawn();
+  obstacles.forEach(o=>o.y+=4+Math.min(score/30,5));
+  for(let i=obstacles.length-1;i>=0;i--){
+   let o=obstacles[i];
+   if(o.y>370){obstacles.splice(i,1);score++}
+   else if(o.lane===lane&&o.y>285&&o.y<375)lost=true;
+  }
+  $('gameStatus').textContent=lost?'CRASH! Score: '+score:'Distance: '+score+' | Use ← → to steer';
+  draw();if(lost){clearInterval(timer);timer=null}
+ }
+ keyHandler=e=>{
+  if(e.key==='ArrowLeft'||e.key==='a')lane=Math.max(0,lane-1);
+  if(e.key==='ArrowRight'||e.key==='d')lane=Math.min(2,lane+1);
+ };
+ document.addEventListener('keydown',keyHandler);
+ button('◀ LEFT',()=>lane=Math.max(0,lane-1));
+ button('RIGHT ▶',()=>lane=Math.min(2,lane+1));
+ button('RESTART',()=>startGame('racing'));
+ $('gameStatus').textContent='Distance: 0 | Use ← → to steer';
+ draw();timer=setInterval(update,30);
+}
+
+// TIC TAC TOE
+function ticTacToe(){
+ $('gameTitle').textContent='❎ TIC-TAC-TOE';
+ $('gameArea').innerHTML='<div id="tttBoard"></div>';
+ let board=Array(9).fill(''),over=false;
+ let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ function winner(b){return wins.find(w=>b[w[0]]&&b[w[0]]===b[w[1]]&&b[w[1]]===b[w[2]])}
+ function render(){
+  let el=$('tttBoard');el.innerHTML='';
+  board.forEach((v,i)=>{
+   let b=document.createElement('button');b.className='cell';b.textContent=v;
+   b.disabled=!!v||over;b.onclick=()=>move(i);el.appendChild(b);
+  });
+ }
+ function move(i){
+  if(over||board[i])return;
+  board[i]='X';
+  if(winner(board)){over=true;$('gameStatus').textContent='YOU WIN! 🎉';render();return}
+  if(board.every(Boolean)){over=true;$('gameStatus').textContent="It's a draw!";render();return}
+  let available=board.map((v,i)=>v?null:i).filter(v=>v!==null);
+  // Computer first tries to win, then block, then takes center/corners
+  let choice=null;
+  for(let p of ['O','X']){
+   for(let j of available){let copy=[...board];copy[j]=p;if(winner(copy)){choice=j;break}}
+   if(choice!==null)break;
+  }
+  if(choice===null&&available.includes(4))choice=4;
+  if(choice===null){
+   let corners=[0,2,6,8].filter(j=>available.includes(j));
+   if(corners.length)choice=corners[Math.floor(Math.random()*corners.length)];
+  }
+  if(choice===null)choice=available[Math.floor(Math.random()*available.length)];
+  board[choice]='O';
+  if(winner(board)){over=true;$('gameStatus').textContent='COMPUTER WINS! 🤖'}
+  else if(board.every(Boolean)){over=true;$('gameStatus').textContent="It's a draw!"}
+  else $('gameStatus').textContent='Your turn! You are X.';
+  render();
+ }
+ render();
+ $('gameStatus').textContent='Your turn! You are X. Computer is O.';
+ button('RESTART',()=>startGame('ttt'));
+}
+</script>
+</body>
+</html>
