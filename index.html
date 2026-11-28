@@ -1,0 +1,877 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+  </style>
+</head>
+<body>
+<p class="p1"><br></p>
+<p class="p2">&lt;!DOCTYPE html&gt;</p>
+<p class="p2">&lt;html lang="en"&gt;</p>
+<p class="p2">&lt;head&gt;</p>
+<p class="p2">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p2">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p2">&lt;title&gt;NEXUS ARCADE&lt;/title&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;style&gt;</p>
+<p class="p2">@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap');</p>
+<p class="p1"><br></p>
+<p class="p2">:root {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--bg: #090b14;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--surface: #111522;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--card: #151a2b;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--text: #f4f5ff;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--muted: #9299b1;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--accent: #8b5cf6;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--accent2: #22d3ee;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--border: rgba(255,255,255,0.08);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">body.light {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--bg: #f3f4fb;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--surface: #ffffff;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--card: #ffffff;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--text: #17182a;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--muted: #656b80;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>--border: rgba(0,0,0,0.1);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">* {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin: 0;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 0;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>box-sizing: border-box;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">html {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>scroll-behavior: smooth;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">body {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--bg);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-family: 'Inter', sans-serif;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transition: background 0.3s, color 0.3s;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>overflow-x: hidden;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">button, input {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font: inherit;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* NAVBAR */</p>
+<p class="p1"><br></p>
+<p class="p2">nav {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>height: 76px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 0 8%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--surface);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-bottom: 1px solid var(--border);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>position: sticky;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>top: 0;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>z-index: 100;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>backdrop-filter: blur(15px);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.logo {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-family: 'Orbitron', sans-serif;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 23px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-weight: 800;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>letter-spacing: 2px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.logo span {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--accent);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.nav-links {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>gap: 32px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.nav-links a {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>text-decoration: none;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 14px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transition: 0.2s;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.nav-links a:hover {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--accent);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.nav-right {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>gap: 15px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.theme-btn {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 12px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 10px 13px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 17px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* HERO */</p>
+<p class="p1"><br></p>
+<p class="p2">.hero {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>min-height: 480px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 100px 8%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background:</p>
+<p class="p2"><span class="Apple-converted-space">        </span>radial-gradient(ellipse at 80% 50%, rgba(139,92,246,0.2), transparent 55%),</p>
+<p class="p2"><span class="Apple-converted-space">        </span>radial-gradient(ellipse at 10% 90%, rgba(34,211,238,0.12), transparent 45%);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.hero-content {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>max-width: 680px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>z-index: 2;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>animation: appear 1s ease;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.eyebrow {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--accent2);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>letter-spacing: 4px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-weight: 800;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 22px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.hero h1 {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-family: 'Orbitron', sans-serif;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: clamp(40px, 7vw, 76px);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>line-height: 1.15;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 22px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.hero h1 span {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(90deg, #a78bfa, #22d3ee);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>-webkit-background-clip: text;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: transparent;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.hero p {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>line-height: 1.8;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>max-width: 480px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 15px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 32px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.primary-btn {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 15px 26px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(100deg, #8b5cf6, #6366f1);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-weight: 700;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transition: 0.25s;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>box-shadow: 0 5px 25px rgba(139,92,246,0.25);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.primary-btn:hover {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transform: translateY(-4px);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>box-shadow: 0 10px 35px rgba(139,92,246,0.4);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.hero-orb {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>right: 12%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>top: 18%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>width: 260px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>height: 260px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 50%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #8b5cf6, #22d3ee);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>filter: blur(90px);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>opacity: 0.3;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>animation: float 5s infinite alternate ease-in-out;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* MAIN */</p>
+<p class="p1"><br></p>
+<p class="p2">.container {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 65px 8%;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.section-header {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>gap: 20px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 30px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.section-header h2 {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-family: 'Orbitron', sans-serif;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 25px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.section-header p {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-top: 8px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.search {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--surface);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>outline: none;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 10px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 12px 15px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>width: 220px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.search:focus {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-color: var(--accent);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* FILTERS */</p>
+<p class="p1"><br></p>
+<p class="p2">.filters {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>gap: 10px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>flex-wrap: wrap;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 28px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.filter-btn {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--surface);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 10px 17px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transition: 0.2s;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.filter-btn:hover,</p>
+<p class="p2">.filter-btn.active {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-color: var(--accent);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* GAME CARDS */</p>
+<p class="p1"><br></p>
+<p class="p2">.game-grid {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: grid;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>grid-template-columns: repeat(3, 1fr);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>gap: 22px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-card {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--card);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: 1px solid var(--border);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 16px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transition: 0.3s;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>animation: appear 0.6s ease both;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-card:hover {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transform: translateY(-8px);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-color: var(--accent);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>box-shadow: 0 15px 35px rgba(139,92,246,0.12);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-art {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>height: 180px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 70px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-art::after {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>content: '';</p>
+<p class="p2"><span class="Apple-converted-space">    </span>position: absolute;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>inset: 0;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(transparent, rgba(0,0,0,0.25));</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.art-purple {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #28134e, #7c3aed);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.art-blue {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #082c51, #0891b2);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.art-orange {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #57200b, #ea580c);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.art-green {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #064e3b, #10b981);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.art-pink {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #500c48, #db2777);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.art-dark {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg, #101827, #475569);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-info {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 20px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-info h3 {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 17px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 8px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-info p {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>line-height: 1.6;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>min-height: 38px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.game-bottom {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-top: 18px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.tag {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 11px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--accent2);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: rgba(34,211,238,0.1);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 7px 10px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 6px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.play-btn {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: var(--accent);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 7px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 9px 16px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-weight: 600;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transition: 0.2s;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.play-btn:hover {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: #7040dc;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>transform: scale(1.05);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.empty {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>grid-column: 1 / -1;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 50px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* FEATURE BANNER */</p>
+<p class="p1"><br></p>
+<p class="p2">.feature {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin: 0 8% 75px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 45px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 18px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: linear-gradient(120deg, #28134e, #4338ca, #0e7490);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>gap: 25px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>overflow: hidden;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.feature h2 {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-family: 'Orbitron', sans-serif;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 26px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 12px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.feature p {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: #ddd6fe;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>line-height: 1.7;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.feature .primary-btn {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: white;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: #4338ca;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>flex-shrink: 0;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>box-shadow: none;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* FOOTER */</p>
+<p class="p1"><br></p>
+<p class="p2">footer {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 35px 8%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-top: 1px solid var(--border);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>justify-content: space-between;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>gap: 15px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--muted);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 12px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">footer strong {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: var(--text);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-family: 'Orbitron', sans-serif;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* MODAL */</p>
+<p class="p1"><br></p>
+<p class="p2">.modal {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>position: fixed;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>inset: 0;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: rgba(0,0,0,0.8);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>z-index: 200;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: none;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>align-items: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 20px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>backdrop-filter: blur(8px);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.modal.show {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>animation: appear 0.2s ease;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.modal-box {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: #151a2b;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 35px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 18px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>max-width: 420px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: 1px solid rgba(255,255,255,0.12);</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.modal-box .big-icon {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 65px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 18px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.modal-box h2 {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-family: 'Orbitron', sans-serif;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 22px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 12px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.modal-box p {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: #a5aec5;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>font-size: 13px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>line-height: 1.7;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-bottom: 25px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">.close-btn {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>background: #282e43;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>color: white;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border: none;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>padding: 12px 22px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>border-radius: 8px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>cursor: pointer;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>margin-left: 8px;</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* ANIMATIONS */</p>
+<p class="p1"><br></p>
+<p class="p2">@keyframes float {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>from { transform: translateY(0) scale(1); }</p>
+<p class="p2"><span class="Apple-converted-space">    </span>to { transform: translateY(-35px) scale(1.15); }</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">@keyframes appear {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>from {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>opacity: 0;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>transform: translateY(20px);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span>to {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>opacity: 1;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>transform: translateY(0);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">/* RESPONSIVE */</p>
+<p class="p1"><br></p>
+<p class="p2">@media (max-width: 900px) {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>.game-grid {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>grid-template-columns: repeat(2, 1fr);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.hero-orb {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>right: -10%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">@media (max-width: 600px) {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>nav {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>padding: 0 5%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.logo {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>font-size: 18px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.nav-links {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>display: none;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.hero {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>padding: 80px 6%;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>min-height: 440px;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.container {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>padding: 45px 6%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.section-header {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>align-items: flex-start;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>flex-direction: column;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.search {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.game-grid {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>grid-template-columns: 1fr;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>.feature {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>margin: 0 6% 50px;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>padding: 30px;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>flex-direction: column;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>align-items: flex-start;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>footer {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>flex-direction: column;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>text-align: center;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2">}</p>
+<p class="p2">&lt;/style&gt;</p>
+<p class="p2">&lt;/head&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;body&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;!-- NAVBAR --&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;nav&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="logo"&gt;NEXUS&lt;span&gt;.&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="nav-links"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;a href="#home"&gt;Home&lt;/a&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;a href="#games"&gt;Games&lt;/a&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;a href="#featured"&gt;Featured&lt;/a&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="nav-right"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="theme-btn" id="themeBtn"</p>
+<p class="p2"><span class="Apple-converted-space">        </span>aria-label="Toggle theme"&gt;☀️&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2">&lt;/nav&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;!-- HERO --&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;section class="hero" id="home"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="hero-orb"&gt;&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="hero-content"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;div class="eyebrow"&gt;WELCOME TO THE NEXT LEVEL&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;h1&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>PLAY&lt;br&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>WITHOUT&lt;br&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;span&gt;LIMITS.&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/h1&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>Discover your next obsession.</p>
+<p class="p2"><span class="Apple-converted-space">            </span>Explore exciting games, challenge yourself,</p>
+<p class="p2"><span class="Apple-converted-space">            </span>and enter a world where fun never ends.</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="primary-btn"</p>
+<p class="p2"><span class="Apple-converted-space">        </span>onclick="document.getElementById('games').scrollIntoView()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>EXPLORE GAMES →</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2">&lt;/section&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;!-- GAME LIBRARY --&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;main class="container" id="games"&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="section-header"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;h2&gt;GAME LIBRARY&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;p&gt;Find your next favorite game.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;input</p>
+<p class="p2"><span class="Apple-converted-space">            </span>type="text"</p>
+<p class="p2"><span class="Apple-converted-space">            </span>class="search"</p>
+<p class="p2"><span class="Apple-converted-space">            </span>id="searchInput"</p>
+<p class="p2"><span class="Apple-converted-space">            </span>placeholder="🔍<span class="Apple-converted-space">  </span>Search games..."</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="filters"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="filter-btn active" data-filter="All"&gt;All Games&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="filter-btn" data-filter="Action"&gt;Action&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="filter-btn" data-filter="Adventure"&gt;Adventure&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="filter-btn" data-filter="Racing"&gt;Racing&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="filter-btn" data-filter="Puzzle"&gt;Puzzle&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="game-grid" id="gameGrid"&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;article class="game-card" data-category="Action" data-name="Shadow Strike"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-art art-purple"&gt;⚔️&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-info"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;h3&gt;Shadow Strike&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;p&gt;Enter the battlefield and prove your skills.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="game-bottom"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;span class="tag"&gt;ACTION&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;button class="play-btn" onclick="openGame('Shadow Strike','⚔️','Prepare for an intense action adventure. Your next challenge awaits!')"&gt;PLAY →&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;article class="game-card" data-category="Adventure" data-name="Lost Galaxy"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-art art-blue"&gt;🚀&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-info"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;h3&gt;Lost Galaxy&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;p&gt;Explore distant worlds and uncover mysteries.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="game-bottom"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;span class="tag"&gt;ADVENTURE&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;button class="play-btn" onclick="openGame('Lost Galaxy','🚀','Travel through mysterious galaxies and discover what lies beyond.')"&gt;PLAY →&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;article class="game-card" data-category="Racing" data-name="Turbo Rush"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-art art-orange"&gt;🏎️&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-info"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;h3&gt;Turbo Rush&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;p&gt;Speed through the track and beat the competition.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="game-bottom"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;span class="tag"&gt;RACING&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;button class="play-btn" onclick="openGame('Turbo Rush','🏎️','Start your engines. The race is yours to win!')"&gt;PLAY →&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;article class="game-card" data-category="Puzzle" data-name="Mind Maze"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-art art-green"&gt;🧩&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-info"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;h3&gt;Mind Maze&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;p&gt;Challenge your brain with clever puzzles.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="game-bottom"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;span class="tag"&gt;PUZZLE&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;button class="play-btn" onclick="openGame('Mind Maze','🧩','Think carefully, solve the puzzles, and escape the maze.')"&gt;PLAY →&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;article class="game-card" data-category="Action" data-name="Cyber Arena"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-art art-pink"&gt;🤖&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-info"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;h3&gt;Cyber Arena&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;p&gt;Enter a futuristic arena and fight for victory.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="game-bottom"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;span class="tag"&gt;ACTION&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;button class="play-btn" onclick="openGame('Cyber Arena','🤖','Welcome to the Cyber Arena. Are you ready to compete?')"&gt;PLAY →&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;article class="game-card" data-category="Adventure" data-name="Mystic Realms"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-art art-dark"&gt;🐉&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;div class="game-info"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;h3&gt;Mystic Realms&lt;/h3&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;p&gt;Discover magical lands and legendary creatures.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="game-bottom"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;span class="tag"&gt;ADVENTURE&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;button class="play-btn" onclick="openGame('Mystic Realms','🐉','A magical world is waiting for you to explore.')"&gt;PLAY →&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2">&lt;/main&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;!-- FEATURED --&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;section class="feature" id="featured"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;h2&gt;READY TO LEVEL UP?&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>Your next adventure is just one click away.&lt;br&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>Find a game, take the challenge, and have fun.</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;button class="primary-btn"</p>
+<p class="p2"><span class="Apple-converted-space">    </span>onclick="document.getElementById('games').scrollIntoView()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>START PLAYING →</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/button&gt;</p>
+<p class="p2">&lt;/section&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;!-- FOOTER --&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;footer&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;strong&gt;NEXUS ARCADE.&lt;/strong&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;span&gt;Made for gamers. Built for fun.&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;span&gt;© 2026 NEXUS ARCADE&lt;/span&gt;</p>
+<p class="p2">&lt;/footer&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;!-- GAME MODAL --&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;div class="modal" id="gameModal"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;div class="modal-box"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;div class="big-icon" id="modalIcon"&gt;🎮&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;h2 id="modalTitle"&gt;Game title&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;p id="modalDescription"&gt;Game description&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="primary-btn" onclick="closeGame()"&gt;LET'S GO!&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span>&lt;button class="close-btn" onclick="closeGame()"&gt;CLOSE&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2">&lt;/div&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;script&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">// DARK / LIGHT MODE</p>
+<p class="p1"><br></p>
+<p class="p2">const themeBtn = document.getElementById('themeBtn');</p>
+<p class="p1"><br></p>
+<p class="p2">themeBtn.addEventListener('click', () =&gt; {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>document.body.classList.toggle('light');</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>const isLight = document.body.classList.contains('light');</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>themeBtn.textContent = isLight ? '🌙' : '☀️';</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>localStorage.setItem('nexus-theme', isLight ? 'light' : 'dark');</p>
+<p class="p2">});</p>
+<p class="p1"><br></p>
+<p class="p2">// LOAD SAVED THEME</p>
+<p class="p1"><br></p>
+<p class="p2">if (localStorage.getItem('nexus-theme') === 'light') {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>document.body.classList.add('light');</p>
+<p class="p2"><span class="Apple-converted-space">    </span>themeBtn.textContent = '🌙';</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">// GAME FILTERING</p>
+<p class="p1"><br></p>
+<p class="p2">const filterButtons = document.querySelectorAll('.filter-btn');</p>
+<p class="p2">const gameCards = document.querySelectorAll('.game-card');</p>
+<p class="p2">const searchInput = document.getElementById('searchInput');</p>
+<p class="p1"><br></p>
+<p class="p2">let currentFilter = 'All';</p>
+<p class="p1"><br></p>
+<p class="p2">function filterGames() {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>const search = searchInput.value.toLowerCase();</p>
+<p class="p2"><span class="Apple-converted-space">    </span>let visibleCount = 0;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>gameCards.forEach(card =&gt; {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>const name = card.dataset.name.toLowerCase();</p>
+<p class="p2"><span class="Apple-converted-space">        </span>const category = card.dataset.category;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>const matchesSearch = name.includes(search);</p>
+<p class="p2"><span class="Apple-converted-space">        </span>const matchesFilter =</p>
+<p class="p2"><span class="Apple-converted-space">            </span>currentFilter === 'All' || category === currentFilter;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>const visible = matchesSearch &amp;&amp; matchesFilter;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>card.style.display = visible ? 'block' : 'none';</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>if (visible) visibleCount++;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>const oldEmpty = document.querySelector('.empty');</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>if (oldEmpty) oldEmpty.remove();</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>if (visibleCount === 0) {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>const message = document.createElement('div');</p>
+<p class="p2"><span class="Apple-converted-space">        </span>message.className = 'empty';</p>
+<p class="p2"><span class="Apple-converted-space">        </span>message.textContent = 'No games found. Try another search!';</p>
+<p class="p2"><span class="Apple-converted-space">        </span>document.getElementById('gameGrid').appendChild(message);</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">filterButtons.forEach(button =&gt; {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>button.addEventListener('click', () =&gt; {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>filterButtons.forEach(btn =&gt; btn.classList.remove('active'));</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>button.classList.add('active');</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>currentFilter = button.dataset.filter;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span>filterGames();</p>
+<p class="p2"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2">});</p>
+<p class="p1"><br></p>
+<p class="p2">searchInput.addEventListener('input', filterGames);</p>
+<p class="p1"><br></p>
+<p class="p2">// GAME MODAL</p>
+<p class="p1"><br></p>
+<p class="p2">function openGame(title, icon, description) {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>document.getElementById('modalTitle').textContent = title;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>document.getElementById('modalIcon').textContent = icon;</p>
+<p class="p2"><span class="Apple-converted-space">    </span>document.getElementById('modalDescription').textContent = description;</p>
+<p class="p1"><br></p>
+<p class="p2"><span class="Apple-converted-space">    </span>document.getElementById('gameModal').classList.add('show');</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">function closeGame() {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>document.getElementById('gameModal').classList.remove('show');</p>
+<p class="p2">}</p>
+<p class="p1"><br></p>
+<p class="p2">// CLOSE MODAL WHEN CLICKING OUTSIDE</p>
+<p class="p1"><br></p>
+<p class="p2">document.getElementById('gameModal').addEventListener('click', event =&gt; {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>if (event.target.id === 'gameModal') {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>closeGame();</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2">});</p>
+<p class="p1"><br></p>
+<p class="p2">// CLOSE MODAL WITH ESCAPE</p>
+<p class="p1"><br></p>
+<p class="p2">document.addEventListener('keydown', event =&gt; {</p>
+<p class="p2"><span class="Apple-converted-space">    </span>if (event.key === 'Escape') {</p>
+<p class="p2"><span class="Apple-converted-space">        </span>closeGame();</p>
+<p class="p2"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2">});</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;/script&gt;</p>
+<p class="p1"><br></p>
+<p class="p2">&lt;/body&gt;</p>
+<p class="p2">&lt;/html&gt;</p>
+</body>
+</html>
