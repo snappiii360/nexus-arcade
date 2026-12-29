@@ -648,10 +648,11 @@ function RaceFX(T, gl, scene, cam, high, calm) {
   // ---------- Atmosphere shared by sky, fog and reflections, so distant land melts into the right colour.
   const AIR = `
     const vec3 RSUN = vec3(${f(SUN.x)}, ${f(SUN.y)}, ${f(SUN.z)});
-    vec3 airHorizon(vec3 d){ float s = dot(normalize(vec3(d.x, .0, d.z)), normalize(vec3(RSUN.x, 0., RSUN.z))) * .5 + .5; return mix(vec3(.50,.66,.84), vec3(1.16,.76,.48), pow(s, 2.2)); }
-    vec3 airSky(vec3 d){ float h = max(d.y, 0.), s = max(dot(d, RSUN), 0.); vec3 c = mix(airHorizon(d), vec3(.10,.29,.66), 1. - exp(-h * 3.1)); return c + vec3(1.,.55,.24) * pow(s, 10.) * .22 + vec3(1.,.74,.44) * pow(s, 90.) * .7; }
-    vec3 airHaze(vec3 d){ float s = max(dot(d, RSUN), 0.); return airHorizon(d) * .9 + vec3(1.,.55,.24) * pow(s, 10.) * .16; }
-    float airAmount(float dist, float y){ return clamp((1. - exp(-pow(dist * .00135, 1.35))) * exp(-max(y, 0.) * .0045), 0., 1.); }`;
+    vec3 airHorizon(vec3 d){ // Keep the base strictly positive: pow() of zero or a rounding error below it is undefined, and real GPUs return NaN.
+      vec2 h = d.xz / max(length(d.xz), .0001); float s = clamp(dot(h, normalize(RSUN.xz)) * .5 + .5, .0001, 1.); return mix(vec3(.50,.66,.84), vec3(1.16,.76,.48), pow(s, 2.2)); }
+    vec3 airSky(vec3 d){ float h = max(d.y, 0.), s = clamp(dot(d, RSUN), .0001, 1.); vec3 c = mix(airHorizon(d), vec3(.10,.29,.66), 1. - exp(-h * 3.1)); return c + vec3(1.,.55,.24) * pow(s, 10.) * .22 + vec3(1.,.74,.44) * pow(s, 90.) * .7; }
+    vec3 airHaze(vec3 d){ float s = clamp(dot(d, RSUN), .0001, 1.); return airHorizon(d) * .9 + vec3(1.,.55,.24) * pow(s, 10.) * .16; }
+    float airAmount(float dist, float y){ return clamp((1. - exp(-pow(max(dist, .01) * .00135, 1.35))) * exp(-max(y, 0.) * .0045), 0., 1.); }`;
   // Swap three's flat fog for ours while this scene compiles; put back on exit so the shooter is untouched.
   const CH = T.ShaderChunk, old = {}; for (const k of ['fog_vertex', 'fog_pars_vertex', 'fog_fragment', 'fog_pars_fragment']) old[k] = CH[k];
   CH.fog_pars_vertex = '#ifdef USE_FOG\n varying vec3 vFogV;\n#endif'; CH.fog_vertex = '#ifdef USE_FOG\n vFogV = mvPosition.xyz;\n#endif';
@@ -663,15 +664,17 @@ function RaceFX(T, gl, scene, cam, high, calm) {
   const skyMat = (env) => new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { tN: { value: noise }, t: time }, vertexShader: 'varying vec3 d; void main(){ d = (modelMatrix * vec4(position, 0.)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: AIR + `uniform sampler2D tN; uniform float t; varying vec3 d;
       float puff(vec2 p){ return texture2D(tN, p).r * .62 + texture2D(tN, p * 2.7 + .31).r * .27 + texture2D(tN, p * 7.1 + .7).g * .11; }
-      void main(){ vec3 v = normalize(d); vec3 c = airSky(v); float s = max(dot(v, RSUN), 0.);
+      void main(){ vec3 v = normalize(d); vec3 c = airSky(v); float s = clamp(dot(v, RSUN), .0001, 1.);
         ${env ? 'if (v.y < 0.) c = mix(airHorizon(v) * .7, vec3(.30,.25,.19), smoothstep(0., -.18, v.y));' : 'c += vec3(26.,19.,11.) * smoothstep(.99925, .9997, s);'}
         if (v.y > .01) { vec2 p = v.xz / (v.y + .16) * .085 + t * .0006; float n = puff(p), l = puff(p + RSUN.xz * .016);
           float cov = smoothstep(.50, .66, n), lit = clamp((n - l) * 5. + .62, 0., 1.); vec3 cl = mix(vec3(.50,.56,.70), vec3(1.42,1.20,.98), lit) + vec3(1.,.7,.4) * pow(s, 14.) * (1. - cov * .7) * 1.4;
           c = mix(c, cl, cov * smoothstep(.015, .16, v.y) * .93); }
-        gl_FragColor = vec4(c, 1.); }` });
+        gl_FragColor = vec4(clamp(c, vec3(0.), vec3(${env ? '8.' : '40.'})), 1.); }` });
   const sky = new T.Mesh(new T.SphereGeometry(2200, 32, 20), skyMat(false)); sky.frustumCulled = false; sky.renderOrder = -1; scene.add(sky);
   const envScene = new T.Scene(); envScene.add(new T.Mesh(new T.SphereGeometry(50, 32, 20), skyMat(true)));
-  const pm = new T.PMREMGenerator(gl), env = pm.fromScene(envScene, .01, .1, 200); scene.environment = env.texture; pm.dispose();
+  const pm = new T.PMREMGenerator(gl), env = pm.fromScene(envScene, .01, .1, 200); pm.dispose();
+  const sound = (() => { try { const w = env.width, h = env.height, d = new Uint16Array(w * h * 4); gl.readRenderTargetPixels(env, 0, 0, w, h, d); for (let i = 0; i < d.length; i++) if ((d[i] & 0x7c00) === 0x7c00) return false; return true; } catch { return true; } })();
+  if (sound) scene.environment = env.texture; else scene.add(new T.HemisphereLight('#bcd8ff', '#b98a5c', .9));
 
   // ---------- Surface detail: world-space noise for colour, roughness and bumps, so nothing reads as a flat fill.
   function detail(mat, { scale = .25, tone = .35, bump = .5, kind = '' } = {}) {
@@ -681,19 +684,19 @@ function RaceFX(T, gl, scene, cam, high, calm) {
       s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n varying vec3 vWP; varying vec3 vWN; ${land ? 'attribute vec4 land; varying vec4 vLand;' : ''}`)
         .replace('#include <project_vertex>', `#include <project_vertex>\n vec4 wq = vec4(transformed, 1.); vec3 wn = objectNormal;\n#ifdef USE_INSTANCING\n wq = instanceMatrix * wq; wn = mat3(instanceMatrix) * wn;\n#endif\n vWP = (modelMatrix * wq).xyz; vWN = mat3(modelMatrix) * wn; ${land ? 'vLand = land;' : ''}`);
       const body = { land: `
-          float slope = 1. - normalize(vWN).y, big = texture2D(tN, vWP.xz * .0042).r, mid = texture2D(tN, vWP.xz * .031).r, fine = texture2D(tN, vWP.xz * .21).g, dot3 = texture2D(tN, vWP.xz * .9).b;
+          float slope = 1. - vWN.y / max(length(vWN), .0001), big = texture2D(tN, vWP.xz * .0042).r, mid = texture2D(tN, vWP.xz * .031).r, fine = texture2D(tN, vWP.xz * .21).g, dot3 = texture2D(tN, vWP.xz * .9).b;
           vec3 grass = mix(vec3(.105,.19,.035), vec3(.25,.31,.07), smoothstep(.35,.68,big)); grass = mix(grass, vec3(.38,.33,.12), smoothstep(.56,.72,mid) * .55) * (.62 + fine * .75);
           vec3 dune = mix(vec3(.72,.55,.34), vec3(.86,.71,.48), mid) * (.80 + fine * .3 + dot3 * .08);
           vec3 red = mix(vec3(.50,.225,.09), vec3(.70,.37,.17), smoothstep(.3,.7,mid)) * (.72 + fine * .5);
           float band = texture2D(tN, vec2(vWP.y * .045 + big * .35, .3)).r; vec3 cliff = mix(vec3(.30,.115,.055), vec3(.66,.35,.18), smoothstep(.34,.62,band)) * (.6 + fine * .7);
           vec3 stone = vec3(.36,.33,.27) * (.6 + fine * .8), gravel = mix(vec3(.42,.36,.28), vec3(.60,.50,.37), dot3) * (.7 + fine * .5);
-          float e = (mid - .5) * .9 + (fine - .5) * .7; vec4 w = max(vLand + e * step(.02, vLand) * step(vLand, vec4(.98)), 0.); w = pow(w, vec4(3.)); w /= max(dot(w, vec4(1.)), .0001);
+          float e = (mid - .5) * .9 + (fine - .5) * .7; vec4 w = max(vLand + e * step(.02, vLand) * step(vLand, vec4(.98)), 0.); w = w * w * w; w /= max(dot(w, vec4(1.)), .0001);
           vec3 c = grass * w.x + red * w.y + dune * w.z + gravel * w.w; float rk = smoothstep(.17, .30, slope + e * .12) * (1. - w.w);
           c = mix(c, mix(stone, cliff, clamp(w.y * 1.6, 0., 1.)), rk); float wet = smoothstep(2.1, .5, vWP.y) * w.z; c *= 1. - wet * .5; diffuseColor.rgb = c; hh = (mid * 1.4 + fine * .5) * (1. + rk * 2.);`,
         road: `float sp = texture2D(tN, vWP.xz * 1.3).b, sp2 = texture2D(tN, vWP.xz * .47 + .2).g, pat = texture2D(tN, vWP.xz * .011).r, seam = texture2D(tN, vWP.xz * .06).r;
           diffuseColor.rgb *= (.62 + sp * .5 + sp2 * .28) * (.82 + pat * .4); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * .55, smoothstep(.012, .0, abs(seam - .5)) * .6); rq = -.34 * smoothstep(.45, .7, pat) + (sp - .5) * .22; hh = sp * .35 + sp2 * .3;`,
         worn: `float sp = texture2D(tN, vWP.xz * .8).b, sp2 = texture2D(tN, vWP.xz * .23).r; diffuseColor.rgb *= .70 + sp * .3; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.1), smoothstep(.72, 1.02, sp * .5 + sp2) * .75);`,
-        '': `vec3 bw = pow(abs(normalize(vWN)), vec3(4.)); bw /= bw.x + bw.y + bw.z; vec4 q1 = texture2D(tN, vWP.zy * ${f(scale)}) * bw.x + texture2D(tN, vWP.xz * ${f(scale)}) * bw.y + texture2D(tN, vWP.xy * ${f(scale)}) * bw.z; vec4 q2 = texture2D(tN, vWP.zy * ${f(scale * .16)}) * bw.x + texture2D(tN, vWP.xz * ${f(scale * .16)}) * bw.y + texture2D(tN, vWP.xy * ${f(scale * .16)}) * bw.z;
+        '': `vec3 bw = abs(vWN) / max(length(vWN), .0001) + .001; bw *= bw; bw *= bw; bw /= bw.x + bw.y + bw.z; vec4 q1 = texture2D(tN, vWP.zy * ${f(scale)}) * bw.x + texture2D(tN, vWP.xz * ${f(scale)}) * bw.y + texture2D(tN, vWP.xy * ${f(scale)}) * bw.z; vec4 q2 = texture2D(tN, vWP.zy * ${f(scale * .16)}) * bw.x + texture2D(tN, vWP.xz * ${f(scale * .16)}) * bw.y + texture2D(tN, vWP.xy * ${f(scale * .16)}) * bw.z;
           diffuseColor.rgb *= 1. + ((q1.g - .5) * 1.1 + (q2.r - .5) * 1.7) * ${f(tone * 2)}; hh = q1.r * 1.2 + q1.g * .5 + q2.r * 2.;` }[kind];
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n uniform sampler2D tN; uniform float uT; varying vec3 vWP; varying vec3 vWN; ${land ? 'varying vec4 vLand;' : ''}`)
         .replace('#include <color_fragment>', `#include <color_fragment>\n float hh = 0., rq = 0.; {${body}}`)
@@ -726,7 +729,7 @@ function RaceFX(T, gl, scene, cam, high, calm) {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n uniform float uT;').replace('#include <begin_vertex>', `#include <begin_vertex>\n { vec3 o = vec3(0.);\n#ifdef USE_INSTANCING\n o = instanceMatrix[3].xyz;\n#endif\n float b = max(position.y, 0.) * ${f(sway)}, a = uT * 1.7 + o.x * .13 + o.z * .11; transformed.x += (sin(a) + .4 * sin(a * 2.7 + position.x * 2.)) * b; transformed.z += (cos(a * .8) + .3 * sin(a * 3.1 + position.z * 2.)) * b * .7; }`);
       // Cards must not flip their rounded normals when seen from behind; light also leaks through from the sun side.
       s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vNormal); geometryNormal = normal;')
-        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n { vec3 sv = normalize((viewMatrix * vec4(${f(SUN.x)}, ${f(SUN.y)}, ${f(SUN.z)}, 0.)).xyz); float th = pow(max(dot(normalize(-vViewPosition), sv), 0.), 3.); totalEmissiveRadiance += diffuseColor.rgb * vec3(1.1, 1., .45) * (th * ${f(glow * 1.6)} + ${f(glow * .12)}); }`);
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n { vec3 sv = normalize((viewMatrix * vec4(${f(SUN.x)}, ${f(SUN.y)}, ${f(SUN.z)}, 0.)).xyz); float th = pow(clamp(dot(normalize(-vViewPosition), sv), .0001, 1.), 3.); totalEmissiveRadiance += diffuseColor.rgb * vec3(1.1, 1., .45) * (th * ${f(glow * 1.6)} + ${f(glow * .12)}); }`);
     };
     m.customProgramCacheKey = () => 'leaf' + sway + glow; return m;
   }
@@ -738,9 +741,9 @@ function RaceFX(T, gl, scene, cam, high, calm) {
         vec2 u = w.xz / ${f(span)} + .5; float land = u.x > 0. && u.x < 1. && u.y > 0. && u.y < 1. ? texture2D(tH, u).r * 40. - 20. : -20., depth = ${f(y)} - land; if (depth < -.35) discard;
         vec3 V = cameraPosition - w; float dist = length(V); V /= dist; vec2 p = w.xz;
         vec2 n = (texture2D(tR, p * .012 + t * vec2(.006, .004)).rg - .5) * 1.1 + (texture2D(tR, p * .047 - t * vec2(.011, .007)).rg - .5) * .9 + (texture2D(tR, p * .17 + t * vec2(.02, -.016)).rg - .5) * .5; n *= mix(1., .28, smoothstep(40., 700., dist));
-        vec3 N = normalize(vec3(n.x * .55, 1., n.y * .55)); float F = .025 + .975 * pow(1. - max(dot(N, V), 0.), 5.); vec3 r = reflect(-V, N); r.y = abs(r.y);
+        vec3 N = normalize(vec3(n.x * .55, 1., n.y * .55)); float F = .025 + .975 * pow(clamp(1. - dot(N, V), .0001, 1.), 5.); vec3 r = reflect(-V, N); r.y = abs(r.y);
         vec3 body = mix(vec3(.13,.55,.50), vec3(.012,.125,.20), smoothstep(.2, 9., depth)) + vec3(.02,.12,.10) * max(n.x + n.y, 0.);
-        vec3 c = mix(body, airSky(r), F * .9) + vec3(18.,12.,7.) * pow(max(dot(r, RSUN), 0.), 520.);
+        vec3 c = mix(body, airSky(r), F * .9) + vec3(18.,12.,7.) * pow(clamp(dot(r, RSUN), .0001, 1.), 520.);
         float q = texture2D(tN, p * .06 + t * .008).r, line = sin(depth * 4.2 + t * 1.1 + q * 7.), foam = smoothstep(1.25, .0, depth + (q - .5) * 1.4) + smoothstep(.86, 1., line) * smoothstep(3.2, .4, depth) * .8 + smoothstep(.71, .80, texture2D(tN, p * .02 - t * .003).r * .75 + texture2D(tN, p * .2).g * .25) * .5;
         c = mix(c, vec3(1.05,1.,.94), clamp(foam, 0., 1.) * .85); c = mix(c, airHaze(-V), airAmount(dist, 0.)); gl_FragColor = vec4(c, smoothstep(-.3, .55, depth) * .97); }` });
     const o = new T.Mesh(new T.PlaneGeometry(6000, 6000), m); o.rotation.x = -Math.PI / 2; o.position.y = y; o.renderOrder = 2; scene.add(o); return o;
@@ -765,9 +768,10 @@ function RaceFX(T, gl, scene, cam, high, calm) {
   const mRay = pass('uniform sampler2D s; uniform vec2 o; void main(){ vec3 c = vec3(0.); vec2 d = (o - v) / 26., p = v; float w = 1.; for (int i = 0; i < 24; i++) { p += d; c += texture2D(s, clamp(p, 0., 1.)).rgb * w * smoothstep(.42, .05, length(p - o)); w *= .96; } gl_FragColor = vec4(min(c / 24., vec3(3.)), 1.); }', { s: { value: null }, o: { value: new T.Vector2() } });
   const mOut = pass(`uniform sampler2D s, b1, b2, r; uniform float blur, rays, t, turbo; uniform vec2 px;
     vec3 film(vec3 x){ return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
+    vec3 ok(vec3 x){ return vec3(x.r >= 0. && x.r < 1e4 ? x.r : 0., x.g >= 0. && x.g < 1e4 ? x.g : 0., x.b >= 0. && x.b < 1e4 ? x.b : 0.); }
     void main(){ vec2 q = v - vec2(.5, .52); float len = length(q * vec2(1.15, 1.)); vec3 c;
       float car = smoothstep(.10, .30, length((v - vec2(.5, .34)) * vec2(1., 1.25))), k = blur * smoothstep(.10, .62, len) * car;
-      if (k > .001) { c = vec3(0.); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5); float tw = 0.; for (int i = 0; i < 10; i++) { vec2 u = v - q * k * ((float(i) + j) / 10.); float w = .02 + smoothstep(.16, .30, length((u - vec2(.5, .34)) * vec2(1., 1.25))); c += texture2D(s, u).rgb * w; tw += w; } c /= tw; } else c = texture2D(s, v).rgb;
+      if (k > .001) { c = vec3(0.); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5); float tw = 0.; for (int i = 0; i < 10; i++) { vec2 u = v - q * k * ((float(i) + j) / 10.); float w = .02 + smoothstep(.16, .30, length((u - vec2(.5, .34)) * vec2(1., 1.25))); c += ok(texture2D(s, u).rgb) * w; tw += w; } c /= tw; } else c = ok(texture2D(s, v).rgb);
       if (turbo > .01) { vec2 e = q * turbo * .0045 * len; c.r = mix(c.r, texture2D(s, v + e).r, .8); c.b = mix(c.b, texture2D(s, v - e).b, .8); }
       c += texture2D(b1, v).rgb * .22 + texture2D(b2, v).rgb * .30 + texture2D(r, v).rgb * rays * vec3(1.,.82,.6);
       c = film(c * .74); float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(l), c, 1.14); c = mix(c, c * c * (3. - 2. * c), .22); c = mix(c, c * vec3(1.03,1.,.96), smoothstep(.4, 1., l)); c *= 1. - .34 * smoothstep(.45, 1.05, len);
