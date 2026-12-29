@@ -97,6 +97,24 @@ footer strong{font-family:Orbitron;color:var(--text)}
  #tttBoard{grid-template-columns:repeat(3,75px)}
  .cell{width:75px;height:75px}
 }
+
+/* POLISHED GAME EXPERIENCE */
+.modal{backdrop-filter:blur(14px);background:rgba(3,5,15,.88)}
+.box{max-width:680px;padding:25px;background:linear-gradient(145deg,#151b30,#0b1020);border:1px solid #8b5cf644;box-shadow:0 25px 90px #0009,0 0 45px #6d42d322}
+.gamehead{padding-bottom:14px;border-bottom:1px solid #ffffff12}
+.gamehead h2{letter-spacing:1.5px}
+#gameCanvas{width:min(100%,520px);aspect-ratio:1;max-width:520px;height:auto;border:1px solid #6472a855;border-radius:15px;box-shadow:0 12px 35px #0007,0 0 25px #22d3ee12}
+#gameStatus{display:inline-block;min-width:230px;padding:10px 16px;margin:15px 0 3px;border:1px solid #ffffff15;border-radius:999px;background:#ffffff08;color:#dce5ff;font-weight:600;letter-spacing:.2px}
+.controls{gap:9px}
+.controls button,.mobile-controls button{border:1px solid #ffffff20;background:linear-gradient(135deg,#252e49,#171e34);font-weight:700;letter-spacing:.5px;transition:.18s}
+.controls button:hover,.mobile-controls button:hover{transform:translateY(-2px);border-color:#8b5cf6;background:linear-gradient(135deg,#6040a7,#293b69)}
+.controls button:active{transform:scale(.96)}
+#tttBoard{gap:10px;padding:15px;border:1px solid #ffffff14;border-radius:18px;background:radial-gradient(circle at 50% 0%,#34416b55,transparent 70%),#080e1d;box-shadow:inset 0 0 30px #0005}
+.cell{border:1px solid #8793bd35;background:linear-gradient(145deg,#27314c,#151d32);font:800 42px Orbitron;box-shadow:inset 0 1px #ffffff12,0 6px 12px #0003;transition:.16s}
+.cell:hover:not(:disabled){transform:translateY(-3px);border-color:#8b5cf6;background:#34305a}
+.cell:disabled{opacity:1}
+@media(max-width:600px){.box{padding:15px}.gamehead h2{font-size:15px}#tttBoard{gap:7px;padding:10px}.cell{font-size:32px}}
+
 </style>
 </head>
 <body>
@@ -220,24 +238,50 @@ function button(label,fn){
  let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('gameControls').appendChild(b);return b;
 }
 
-// SNAKE
+// SNAKE — neon arcade edition
 function snake(){
- $('gameTitle').textContent='🐍 SNAKE';
- let [c,x]=makeCanvas(400,400);
- let size=20, snakeBody=[{x:200,y:200},{x:180,y:200},{x:160,y:200}];
+ $('gameTitle').textContent='🐍 SNAKE // NEON RUN';
+ let [c,x]=makeCanvas(500,500);
+ let size=25, snakeBody=[{x:250,y:250},{x:225,y:250},{x:200,y:250}];
  let dir={x:1,y:0},food=randomFood(),score=0,dead=false;
- function randomFood(){return {x:Math.floor(Math.random()*20)*20,y:Math.floor(Math.random()*20)*20}}
+ function randomFood(){
+  let p;
+  do{p={x:Math.floor(Math.random()*20)*size,y:Math.floor(Math.random()*20)*size}}
+  while(snakeBody.some(s=>s.x===p.x&&s.y===p.y));
+  return p;
+ }
+ function rounded(ctx,px,py,w,h,r){
+  ctx.beginPath();ctx.roundRect(px,py,w,h,r);ctx.fill();
+ }
  function draw(){
-  x.fillStyle='#080d1b';x.fillRect(0,0,400,400);
-  x.fillStyle='#22d3ee';x.fillRect(food.x+3,food.y+3,14,14);
-  snakeBody.forEach((p,i)=>{x.fillStyle=i===0?'#a78bfa':'#6544bb';x.fillRect(p.x+1,p.y+1,18,18)});
+  let bg=x.createLinearGradient(0,0,500,500);bg.addColorStop(0,'#09172a');bg.addColorStop(1,'#100d27');
+  x.fillStyle=bg;x.fillRect(0,0,500,500);
+  x.strokeStyle='#8ba4d00d';x.lineWidth=1;
+  for(let i=0;i<=500;i+=25){x.beginPath();x.moveTo(i,0);x.lineTo(i,500);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(500,i);x.stroke()}
+  x.save();x.shadowColor='#fb4f9b';x.shadowBlur=24;x.fillStyle='#ff5b9d';x.beginPath();x.arc(food.x+12.5,food.y+12.5,9,0,Math.PI*2);x.fill();
+  x.shadowBlur=0;x.fillStyle='#ffd4e7';x.beginPath();x.arc(food.x+9,food.y+9,2.5,0,Math.PI*2);x.fill();x.restore();
+  snakeBody.forEach((p,i)=>{
+   let g=x.createLinearGradient(p.x,p.y,p.x+size,p.y+size);
+   if(i===0){g.addColorStop(0,'#b9fff2');g.addColorStop(1,'#22d3ee')}
+   else{g.addColorStop(0,'#7c7bff');g.addColorStop(1,'#5943c7')}
+   x.save();x.shadowColor=i===0?'#22d3ee':'#765cff';x.shadowBlur=i===0?18:7;x.fillStyle=g;
+   rounded(x,p.x+2,p.y+2,size-4,size-4,7);x.restore();
+   if(i===0){
+    x.fillStyle='#071525';
+    let ex=p.x+(dir.x===1?17:dir.x===-1?6:8),ey=p.y+(dir.y===1?17:dir.y===-1?6:7);
+    x.beginPath();x.arc(ex,ey,2.2,0,Math.PI*2);x.arc(ex+(dir.y?9:0),ey+(dir.x?9:0),2.2,0,Math.PI*2);x.fill();
+   }
+  });
+  x.fillStyle='#ffffff88';x.font='bold 12px Inter';x.fillText('NEXUS • NEON GRID',16,24);
  }
  function move(){
   if(dead)return;
   let head={x:snakeBody[0].x+dir.x*size,y:snakeBody[0].y+dir.y*size};
-  if(head.x<0||head.x>=400||head.y<0||head.y>=400||snakeBody.some(p=>p.x===head.x&&p.y===head.y)){dead=true;$('gameStatus').textContent='Game over! Score: '+score;clearInterval(timer);timer=null;return}
+  if(head.x<0||head.x>=500||head.y<0||head.y>=500||snakeBody.some(p=>p.x===head.x&&p.y===head.y)){
+   dead=true;$('gameStatus').textContent='💥 RUN OVER  •  FINAL SCORE: '+score;clearInterval(timer);timer=null;draw();return;
+  }
   snakeBody.unshift(head);
-  if(head.x===food.x&&head.y===food.y){score++;food=randomFood();$('gameStatus').textContent='Score: '+score}
+  if(head.x===food.x&&head.y===food.y){score++;food=randomFood();$('gameStatus').textContent='⭐ SCORE: '+score+'  •  NICE!'}
   else snakeBody.pop();
   draw();
  }
@@ -247,145 +291,156 @@ function snake(){
   if(d){e.preventDefault();turn(d)}
  };
  document.addEventListener('keydown',keyHandler);
- button('↑',()=>turn({x:0,y:-1}));
- button('←',()=>turn({x:-1,y:0}));
- button('↓',()=>turn({x:0,y:1}));
- button('→',()=>turn({x:1,y:0}));
- button('RESTART',()=>startGame('snake'));
- $('gameStatus').textContent='Score: 0 | Use arrow keys or WASD';
- draw();timer=setInterval(move,125);
+ button('↑',()=>turn({x:0,y:-1}));button('←',()=>turn({x:-1,y:0}));
+ button('↓',()=>turn({x:0,y:1}));button('→',()=>turn({x:1,y:0}));
+ button('↻ RESTART',()=>startGame('snake'));
+ $('gameStatus').textContent='⭐ SCORE: 0  •  ARROW KEYS / WASD';
+ draw();timer=setInterval(move,115);
 }
 
-// SPACE SHOOTER
+// SPACE SHOOTER — starfield battle
 function shooter(){
- $('gameTitle').textContent='🚀 SPACE SHOOTER';
- let [c,x]=makeCanvas(400,400);
- let player=200,bullets=[],enemies=[],score=0,lost=false,frame=0,held={};
- function spawn(){enemies.push({x:20+Math.random()*350,y:-20})}
+ $('gameTitle').textContent='🚀 SPACE SHOOTER // STARFALL';
+ let [c,x]=makeCanvas(500,500);
+ let player=250,bullets=[],enemies=[],particles=[],score=0,lost=false,frame=0,held={};
+ const stars=Array.from({length:90},()=>({x:Math.random()*500,y:Math.random()*500,s:Math.random()*2+.5,v:Math.random()*1.5+.5}));
+ function spawn(){enemies.push({x:28+Math.random()*444,y:-30,hp:1,phase:Math.random()*6})}
+ function ship(px,py,scale,color){
+  x.save();x.translate(px,py);x.scale(scale,scale);
+  x.shadowColor=color;x.shadowBlur=22;
+  let g=x.createLinearGradient(0,-25,0,25);g.addColorStop(0,'#f0fdff');g.addColorStop(.45,color);g.addColorStop(1,'#3344a5');
+  x.fillStyle=g;x.beginPath();x.moveTo(0,-27);x.lineTo(19,19);x.lineTo(6,13);x.lineTo(0,20);x.lineTo(-6,13);x.lineTo(-19,19);x.closePath();x.fill();
+  x.shadowBlur=0;x.fillStyle='#ffb86b';x.beginPath();x.moveTo(-6,17);x.lineTo(0,32+Math.random()*5);x.lineTo(6,17);x.fill();
+  x.fillStyle='#d9fbff';x.beginPath();x.ellipse(0,-5,5,10,0,0,Math.PI*2);x.fill();x.restore();
+ }
+ function drawEnemy(e){
+  x.save();x.translate(e.x,e.y);x.shadowColor='#fb477f';x.shadowBlur=18;
+  let g=x.createLinearGradient(0,-15,0,15);g.addColorStop(0,'#ffb1cb');g.addColorStop(.5,'#fb477f');g.addColorStop(1,'#84275c');
+  x.fillStyle=g;x.beginPath();x.moveTo(0,-15);x.lineTo(19,-3);x.lineTo(13,13);x.lineTo(-13,13);x.lineTo(-19,-3);x.closePath();x.fill();
+  x.shadowBlur=0;x.fillStyle='#fff';x.fillRect(-9,-2,5,4);x.fillRect(4,-2,5,4);x.restore();
+ }
  function draw(){
-  x.fillStyle='#080d1b';x.fillRect(0,0,400,400);
-  x.fillStyle='#ffffff';for(let i=0;i<35;i++){let sx=(i*79)%400,sy=(i*47+frame*1.5)%400;x.fillRect(sx,sy,2,2)}
-  x.fillStyle='#22d3ee';x.beginPath();x.moveTo(player,350);x.lineTo(player-14,380);x.lineTo(player+14,380);x.fill();
-  x.fillStyle='#a78bfa';bullets.forEach(b=>x.fillRect(b.x-2,b.y,4,10));
-  x.fillStyle='#fb7185';enemies.forEach(e=>{x.beginPath();x.arc(e.x,e.y,11,0,Math.PI*2);x.fill()});
+  let bg=x.createLinearGradient(0,0,0,500);bg.addColorStop(0,'#090b24');bg.addColorStop(1,'#151039');x.fillStyle=bg;x.fillRect(0,0,500,500);
+  x.fillStyle='#4736a0';x.globalAlpha=.12;x.beginPath();x.arc(110,150,115,0,Math.PI*2);x.fill();x.beginPath();x.arc(410,330,150,0,Math.PI*2);x.fill();x.globalAlpha=1;
+  stars.forEach(s=>{x.fillStyle='#dffaff';x.globalAlpha=.35+s.s/4;x.fillRect(s.x,s.y,s.s,s.s*2);x.globalAlpha=1});
+  bullets.forEach(b=>{x.save();x.shadowColor='#67f7ff';x.shadowBlur=15;x.fillStyle='#a5fbff';x.fillRect(b.x-2,b.y,4,15);x.restore()});
+  enemies.forEach(drawEnemy);particles.forEach(p=>{x.globalAlpha=Math.max(0,p.life/22);x.fillStyle=p.color;x.beginPath();x.arc(p.x,p.y,p.size,0,Math.PI*2);x.fill();x.globalAlpha=1});
+  ship(player,430,1,'#43eaff');
+  x.fillStyle='#ffffffaa';x.font='bold 12px Inter';x.fillText('SECTOR 07  •  DEFEND THE GALAXY',16,24);
  }
  function update(){
   if(lost)return;frame++;
-  if(held.left)player=Math.max(15,player-5);
-  if(held.right)player=Math.min(385,player+5);
-  if(held.fire&&frame%9===0)bullets.push({x:player,y:345});
-  if(frame%48===0)spawn();
-  bullets.forEach(b=>b.y-=8);enemies.forEach(e=>e.y+=2);
+  stars.forEach(s=>{s.y+=s.v*2;if(s.y>500){s.y=0;s.x=Math.random()*500}});
+  if(held.left)player=Math.max(22,player-6);if(held.right)player=Math.min(478,player+6);
+  if(held.fire&&frame%8===0)bullets.push({x:player,y:405});
+  if(frame%42===0)spawn();
+  bullets.forEach(b=>b.y-=9);enemies.forEach(e=>{e.y+=2.2+Math.min(score/25,3);e.x+=Math.sin(frame/18+e.phase)*.65});
   bullets=bullets.filter(b=>b.y>0);
   for(let i=enemies.length-1;i>=0;i--){
    let e=enemies[i];
-   if(e.y>390){lost=true;break}
-   let hit=bullets.findIndex(b=>Math.hypot(b.x-e.x,b.y-e.y)<17);
-   if(hit>=0){bullets.splice(hit,1);enemies.splice(i,1);score++}
+   if(e.y>480){lost=true;break}
+   let hit=bullets.findIndex(b=>Math.hypot(b.x-e.x,b.y-e.y)<22);
+   if(hit>=0){bullets.splice(hit,1);enemies.splice(i,1);score++;for(let j=0;j<9;j++)particles.push({x:e.x,y:e.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,life:22,size:Math.random()*3+1,color:'#ff75ad'})}
   }
-  if(enemies.some(e=>e.y>335&&Math.abs(e.x-player)<23))lost=true;
-  $('gameStatus').textContent=lost?'GAME OVER! Score: '+score:'Score: '+score+' | Move: ← → | Shoot: SPACE';
-  draw();
-  if(lost){clearInterval(timer);timer=null}
- }
- keyHandler=e=>{
-  if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
-  if(e.key==='ArrowLeft'||e.key==='a')held.left=true;
-  if(e.key==='ArrowRight'||e.key==='d')held.right=true;
-  if(e.key===' ')held.fire=true;
- };
- const up=e=>{if(e.key==='ArrowLeft'||e.key==='a')held.left=false;if(e.key==='ArrowRight'||e.key==='d')held.right=false;if(e.key===' ')held.fire=false};
- document.addEventListener('keydown',keyHandler);document.addEventListener('keyup',up);
- cleanup=()=>document.removeEventListener('keyup',up);
- button('◀',()=>player=Math.max(15,player-25));
- button('SHOOT',()=>{bullets.push({x:player,y:345})});
- button('▶',()=>player=Math.min(385,player+25));
- button('RESTART',()=>startGame('shooter'));
- $('gameStatus').textContent='Score: 0 | Arrow keys to move, SPACE to shoot';
- draw();timer=setInterval(update,30);
-}
-
-// RACING
-function racing(){
- $('gameTitle').textContent='🏎️ TURBO RACING';
- let [c,x]=makeCanvas(400,400);
- let lane=1,obstacles=[],score=0,frame=0,lost=false;
- function spawn(){obstacles.push({lane:Math.floor(Math.random()*3),y:-50})}
- function draw(){
-  x.fillStyle='#183c2c';x.fillRect(0,0,400,400);
-  x.fillStyle='#33394b';x.fillRect(45,0,310,400);
-  x.strokeStyle='#ffffff88';x.lineWidth=3;x.setLineDash([25,20]);
-  x.beginPath();x.moveTo(148,0);x.lineTo(148,400);x.moveTo(251,0);x.lineTo(251,400);x.stroke();x.setLineDash([]);
-  obstacles.forEach(o=>{x.fillStyle='#fb7185';x.fillRect(65+o.lane*103,o.y,40,48);x.fillStyle='#fff';x.fillRect(72+o.lane*103,o.y+8,26,10)});
-  x.fillStyle='#22d3ee';x.fillRect(65+lane*103,325,40,55);
-  x.fillStyle='#fff';x.fillRect(72+lane*103,333,26,12);
- }
- function update(){
-  if(lost)return;frame++;
-  if(frame%55===0)spawn();
-  obstacles.forEach(o=>o.y+=4+Math.min(score/30,5));
-  for(let i=obstacles.length-1;i>=0;i--){
-   let o=obstacles[i];
-   if(o.y>370){obstacles.splice(i,1);score++}
-   else if(o.lane===lane&&o.y>285&&o.y<375)lost=true;
-  }
-  $('gameStatus').textContent=lost?'CRASH! Score: '+score:'Distance: '+score+' | Use ← → to steer';
+  if(enemies.some(e=>e.y>398&&Math.abs(e.x-player)<28))lost=true;
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life--});particles=particles.filter(p=>p.life>0);
+  $('gameStatus').textContent=lost?'☄️ SHIP DESTROYED  •  SCORE: '+score:'⭐ SCORE: '+score+'  •  MOVE: ← →   FIRE: SPACE';
   draw();if(lost){clearInterval(timer);timer=null}
  }
  keyHandler=e=>{
-  if(e.key==='ArrowLeft'||e.key==='a')lane=Math.max(0,lane-1);
-  if(e.key==='ArrowRight'||e.key==='d')lane=Math.min(2,lane+1);
+  if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
+  if(e.key==='ArrowLeft'||e.key==='a')held.left=true;if(e.key==='ArrowRight'||e.key==='d')held.right=true;if(e.key===' ')held.fire=true;
  };
- document.addEventListener('keydown',keyHandler);
- button('◀ LEFT',()=>lane=Math.max(0,lane-1));
- button('RIGHT ▶',()=>lane=Math.min(2,lane+1));
- button('RESTART',()=>startGame('racing'));
- $('gameStatus').textContent='Distance: 0 | Use ← → to steer';
+ const up=e=>{if(e.key==='ArrowLeft'||e.key==='a')held.left=false;if(e.key==='ArrowRight'||e.key==='d')held.right=false;if(e.key===' ')held.fire=false};
+ document.addEventListener('keydown',keyHandler);document.addEventListener('keyup',up);cleanup=()=>document.removeEventListener('keyup',up);
+ button('◀',()=>player=Math.max(22,player-28));button('FIRE ✦',()=>bullets.push({x:player,y:405}));button('▶',()=>player=Math.min(478,player+28));button('↻ RESTART',()=>startGame('shooter'));
+ $('gameStatus').textContent='⭐ SCORE: 0  •  ARROWS TO MOVE / SPACE TO FIRE';
  draw();timer=setInterval(update,30);
 }
 
-// TIC TAC TOE
+// TURBO RACING — neon highway
+function racing(){
+ $('gameTitle').textContent='🏎️ TURBO RACING // NIGHT DRIVE';
+ let [c,x]=makeCanvas(500,500);
+ let lane=1,obstacles=[],score=0,frame=0,lost=false,roadOffset=0;
+ function car(px,py,color,playerCar=false){
+  x.save();x.translate(px,py);
+  x.fillStyle='#050711';x.fillRect(-23,-25,7,19);x.fillRect(16,-25,7,19);x.fillRect(-23,12,7,19);x.fillRect(16,12,7,19);
+  let g=x.createLinearGradient(-18,0,18,0);g.addColorStop(0,'#18233e');g.addColorStop(.5,color);g.addColorStop(1,'#101a31');
+  x.shadowColor=color;x.shadowBlur=playerCar?22:10;x.fillStyle=g;x.beginPath();x.roundRect(-17,-29,34,58,9);x.fill();
+  x.shadowBlur=0;x.fillStyle='#a8eaff';x.beginPath();x.roundRect(-11,-18,22,15,5);x.fill();
+  x.fillStyle=playerCar?'#fff1a8':'#ffb4c6';x.fillRect(-12,22,7,3);x.fillRect(5,22,7,3);
+  x.fillStyle='#10182a';x.fillRect(-12,2,24,9);
+  x.restore();
+ }
+ function draw(){
+  let sky=x.createLinearGradient(0,0,0,500);sky.addColorStop(0,'#101a36');sky.addColorStop(1,'#142d35');x.fillStyle=sky;x.fillRect(0,0,500,500);
+  // distant city lights
+  for(let i=0;i<18;i++){let bx=i*31+(i%2)*8,bh=35+(i*37)%95;x.fillStyle=i%2?'#26365a':'#1d3d4b';x.fillRect(bx,220-bh,19,bh);x.fillStyle='#f9cf7b55';for(let wy=230-bh;wy<215;wy+=13)x.fillRect(bx+5,wy,3,4)}
+  x.fillStyle='#20283a';x.fillRect(45,0,410,500);
+  x.fillStyle='#f7b955';x.fillRect(45,0,5,500);x.fillRect(450,0,5,500);
+  x.fillStyle='#e9f2ff';for(let y=-45+(roadOffset%80);y<500;y+=80){x.fillRect(178,y,5,43);x.fillRect(317,y,5,43)}
+  // road glow
+  x.fillStyle='#22d3ee';x.globalAlpha=.12;x.fillRect(49,0,4,500);x.fillRect(447,0,4,500);x.globalAlpha=1;
+  obstacles.forEach(o=>car(113+o.lane*137,o.y,'#fb5684',false));
+  car(113+lane*137,410,'#27d9ee',true);
+  x.fillStyle='#ffffffaa';x.font='bold 12px Inter';x.fillText('NIGHT CIRCUIT  •  LAP 01',16,24);
+ }
+ function update(){
+  if(lost)return;frame++;roadOffset+=5+Math.min(score/18,6);
+  if(frame%48===0)obstacles.push({lane:Math.floor(Math.random()*3),y:-45});
+  obstacles.forEach(o=>o.y+=5+Math.min(score/25,4));
+  for(let i=obstacles.length-1;i>=0;i--){
+   let o=obstacles[i];
+   if(o.y>470){obstacles.splice(i,1);score++}
+   else if(o.lane===lane&&o.y>365&&o.y<450)lost=true;
+  }
+  $('gameStatus').textContent=lost?'💥 CRASH!  •  DISTANCE: '+score:'🏁 DISTANCE: '+score+'  •  STEER: ← →';
+  draw();if(lost){clearInterval(timer);timer=null}
+ }
+ keyHandler=e=>{
+  if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();lane=Math.max(0,lane-1)}
+  if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();lane=Math.min(2,lane+1)}
+ };
+ document.addEventListener('keydown',keyHandler);
+ button('◀ LEFT',()=>lane=Math.max(0,lane-1));button('RIGHT ▶',()=>lane=Math.min(2,lane+1));button('↻ RESTART',()=>startGame('racing'));
+ $('gameStatus').textContent='🏁 DISTANCE: 0  •  USE ← → TO STEER';draw();timer=setInterval(update,30);
+}
+
+// TIC-TAC-TOE — polished versus screen
 function ticTacToe(){
- $('gameTitle').textContent='❎ TIC-TAC-TOE';
- $('gameArea').innerHTML='<div id="tttBoard"></div>';
+ $('gameTitle').textContent='❎ TIC-TAC-TOE // DUEL';
+ $('gameArea').innerHTML='<div style="color:#9ca9c9;font-size:12px;letter-spacing:2px;font-weight:800;margin:8px 0 0">YOU <span style="color:#22d3ee">X</span> &nbsp; VS &nbsp; CPU <span style="color:#c4a5fd">O</span></div><div id="tttBoard"></div>';
  let board=Array(9).fill(''),over=false;
  let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
  function winner(b){return wins.find(w=>b[w[0]]&&b[w[0]]===b[w[1]]&&b[w[1]]===b[w[2]])}
  function render(){
   let el=$('tttBoard');el.innerHTML='';
   board.forEach((v,i)=>{
-   let b=document.createElement('button');b.className='cell';b.textContent=v;
-   b.disabled=!!v||over;b.onclick=()=>move(i);el.appendChild(b);
+   let b=document.createElement('button');b.className='cell';b.textContent=v;b.style.color=v==='X'?'#5eeaff':'#c4a5fd';
+   b.disabled=!!v||over;b.setAttribute('aria-label','Cell '+(i+1)+(v?' '+v:' empty'));
+   b.onclick=()=>move(i);el.appendChild(b);
   });
  }
  function move(i){
   if(over||board[i])return;
   board[i]='X';
-  if(winner(board)){over=true;$('gameStatus').textContent='YOU WIN! 🎉';render();return}
-  if(board.every(Boolean)){over=true;$('gameStatus').textContent="It's a draw!";render();return}
-  let available=board.map((v,i)=>v?null:i).filter(v=>v!==null);
-  // Computer first tries to win, then block, then takes center/corners
-  let choice=null;
-  for(let p of ['O','X']){
-   for(let j of available){let copy=[...board];copy[j]=p;if(winner(copy)){choice=j;break}}
-   if(choice!==null)break;
-  }
+  if(winner(board)){over=true;$('gameStatus').textContent='🏆 YOU WIN! LEGENDARY MOVE!';render();return}
+  if(board.every(Boolean)){over=true;$('gameStatus').textContent="🤝 IT'S A DRAW!";render();return}
+  let available=board.map((v,i)=>v?null:i).filter(v=>v!==null),choice=null;
+  for(let p of ['O','X']){for(let j of available){let copy=[...board];copy[j]=p;if(winner(copy)){choice=j;break}}if(choice!==null)break}
   if(choice===null&&available.includes(4))choice=4;
-  if(choice===null){
-   let corners=[0,2,6,8].filter(j=>available.includes(j));
-   if(corners.length)choice=corners[Math.floor(Math.random()*corners.length)];
-  }
+  if(choice===null){let corners=[0,2,6,8].filter(j=>available.includes(j));if(corners.length)choice=corners[Math.floor(Math.random()*corners.length)]}
   if(choice===null)choice=available[Math.floor(Math.random()*available.length)];
   board[choice]='O';
-  if(winner(board)){over=true;$('gameStatus').textContent='COMPUTER WINS! 🤖'}
-  else if(board.every(Boolean)){over=true;$('gameStatus').textContent="It's a draw!"}
-  else $('gameStatus').textContent='Your turn! You are X.';
+  if(winner(board)){$('gameStatus').textContent='🤖 CPU WINS! REMATCH?';over=true}
+  else if(board.every(Boolean)){$('gameStatus').textContent="🤝 IT'S A DRAW!" ;over=true}
+  else $('gameStatus').textContent='✨ YOUR TURN — PLACE AN X';
   render();
  }
- render();
- $('gameStatus').textContent='Your turn! You are X. Computer is O.';
- button('RESTART',()=>startGame('ttt'));
+ render();$('gameStatus').textContent='✨ YOUR TURN — PLACE AN X';button('↻ NEW MATCH',()=>startGame('ttt'));
 }
+
 </script>
 </body>
 </html>
